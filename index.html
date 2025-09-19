@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发票信息</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(90deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        .content {
+            padding: 30px;
+        }
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #4a6491;
+        }
+        .label {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 16px;
+        }
+        .value {
+            color: #e74c3c;
+            font-weight: 600;
+            font-size: 18px;
+            text-align: right;
+        }
+        .notice {
+            background: #fff4e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #ffa94d;
+            color: #e67e22;
+            line-height: 1.6;
+        }
+        .footer {
+            text-align: center;
+            color: #95a5a6;
+            font-size: 14px;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #95a5a6;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📌 发票信息</h1>
+            <p>扫码查看发票详情</p>
+        </div>
+
+        <div class="content">
+            <div id="loading" class="loading">正在加载发票信息...</div>
+
+            <div id="invoiceInfo" style="display:none;">
+                <div class="info-item">
+                    <span class="label">发票号码</span>
+                    <span class="value" id="number">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">合计金额</span>
+                    <span class="value" id="amount">—</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">开票日期</span>
+                    <span class="value" id="date">—</span>
+                </div>
+
+                <div class="notice">
+                    <strong>⚠️ 注意：</strong><br>
+                    以上信息仅为发票二维码所含内容，<br>
+                    <strong>不代表官方查验结果</strong>。<br>
+                    如需查验真伪，请通过税务机关官方渠道。
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            扫码时间：<span id="scanTime">—</span>
+        </div>
+    </div>
+
+    <script>
+        // 获取当前时间（扫码时间）
+        function getNow() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hour = String(now.getHours()).padStart(2, '0');
+            const minute = String(now.getMinutes()).padStart(2, '0');
+            const second = String(now.getSeconds()).padStart(2, '0');
+            return `${year}-${month}-${day} ${hour}:${minute}:${second}`;
+        }
+
+        // 从 URL 获取参数
+        function getUrlParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name) || '未提供';
+        }
+
+        // 初始化页面
+        window.addEventListener('DOMContentLoaded', function() {
+            const number = getUrlParam('number');
+            const amount = getUrlParam('amount');
+            const date = getUrlParam('date');
+
+            // 设置扫码时间
+            document.getElementById('scanTime').innerText = getNow();
+
+            // 填充数据
+            document.getElementById('number').innerText = number;
+            document.getElementById('amount').innerText = amount ? `¥${amount}(含税)` : '未提供';
+            document.getElementById('date').innerText = date;
+
+            // 显示内容，隐藏加载中
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('invoiceInfo').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
